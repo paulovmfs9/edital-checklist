@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Edital Verticalizado — GCM Angra dos Reis 2026 (IDIB)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #0b1120;
@@ -37,11 +38,11 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(11, 17, 32, 0.94);
+      background: rgba(11, 17, 32, 0.95);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       box-shadow: var(--shadow);
-      padding: 1rem 1.25rem;
+      padding: 0.9rem 1.25rem;
     }
 
     .container { max-width: 1120px; margin: 0 auto; }
@@ -51,29 +52,41 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 0.85rem;
+      gap: 0.65rem;
+      margin-bottom: 0.75rem;
     }
 
-    .title-group h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
-    .title-group p { font-size: 0.82rem; color: var(--text-muted); }
+    .title-group h1 { font-size: 1.12rem; font-weight: 700; color: #fff; }
+    .title-group p { font-size: 0.8rem; color: var(--text-muted); }
 
-    .countdown-badge {
+    .badges-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .countdown-badge, .sync-badge {
       background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 0.4rem 0.8rem;
+      padding: 0.35rem 0.75rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      color: var(--accent);
       white-space: nowrap;
     }
+
+    .countdown-badge { color: var(--accent); }
+    .sync-badge { color: var(--text-muted); }
+    .sync-badge.ok { color: var(--success); border-color: rgba(16, 185, 129, 0.4); }
+    .sync-badge.syncing { color: var(--warning); border-color: rgba(245, 158, 11, 0.4); }
+    .sync-badge.err { color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
 
     .loader-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
     }
 
     .loader-stats {
@@ -82,18 +95,18 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
     }
 
-    .stat-done { font-size: 1.05rem; font-weight: 700; color: var(--success); }
-    .stat-done span { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
-    .stat-remaining { font-size: 0.95rem; font-weight: 600; color: var(--warning); }
-    .stat-remaining span { font-size: 0.82rem; font-weight: 400; color: var(--text-muted); }
+    .stat-done { font-size: 1.02rem; font-weight: 700; color: var(--success); }
+    .stat-done span { font-size: 0.83rem; font-weight: 500; color: var(--text-muted); }
+    .stat-remaining { font-size: 0.93rem; font-weight: 600; color: var(--warning); }
+    .stat-remaining span { font-size: 0.8rem; font-weight: 400; color: var(--text-muted); }
 
     .loading-track {
       position: relative;
       width: 100%;
-      height: 26px;
+      height: 25px;
       background: #0f172a;
       border-radius: 999px;
       border: 1px solid var(--border);
@@ -131,7 +144,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: #fff;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
@@ -142,25 +155,66 @@
     .sub-metrics {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 0.7rem;
-      padding-top: 0.65rem;
+      gap: 0.6rem;
+      margin-top: 0.65rem;
+      padding-top: 0.6rem;
       border-top: 1px dashed var(--border);
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
     }
 
     .metric-pill {
       background: var(--surface-2);
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: 6px;
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
     .metric-pill strong { color: var(--text); }
 
+    /* PAINEL DE AUTENTICAÇÃO SUPABASE */
+    .cloud-bar {
+      margin-top: 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.8rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .cloud-bar-info {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+    }
+
+    .cloud-bar-info strong { color: var(--text); }
+
+    .auth-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .auth-form input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      outline: none;
+      min-width: 170px;
+    }
+
+    .auth-form input:focus { border-color: var(--accent); }
+
     .controls-bar {
-      margin-top: 1.25rem;
+      margin-top: 1rem;
       display: flex;
       flex-wrap: wrap;
       gap: 0.65rem;
@@ -194,9 +248,9 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.5rem 0.85rem;
+      padding: 0.48rem 0.82rem;
       border-radius: 8px;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
@@ -204,23 +258,24 @@
 
     .btn:hover { background: var(--surface-2); border-color: var(--accent); }
     .btn.active { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
-    .btn-sync { border-color: #0ea5e9; color: #7dd3fc; }
+    .btn-primary { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #0369a1; }
     .btn-danger:hover { border-color: var(--danger); color: #fca5a5; }
 
     .actions-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
     details.strategy-card {
-      margin-top: 1.25rem;
+      margin-top: 1.15rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 0.9rem 1.1rem;
+      padding: 0.85rem 1.1rem;
     }
 
     details.strategy-card summary {
       cursor: pointer;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--accent);
       list-style: none;
       display: flex;
@@ -402,6 +457,7 @@
     @media (max-width: 680px) {
       .topics-table th.col-check, .topics-table td.col-check { width: 48px; padding: 0.5rem 0.2rem; }
       .topic-text { font-size: 0.83rem; padding: 0.6rem 0.65rem; }
+      .auth-form input { width: 100%; }
     }
   </style>
 </head>
@@ -414,7 +470,10 @@
           <h1>Edital Verticalizado — GCM Angra dos Reis (Edital nº 01/2026 • IDIB)</h1>
           <p>Guarda Civil Municipal (Nível Médio) • Prova Objetiva + Redação em 24/01/2027 (Tarde, 5h)</p>
         </div>
-        <div class="countdown-badge" id="countdownBadge">Calculando prazo...</div>
+        <div class="badges-group">
+          <div class="sync-badge" id="syncBadge">Modo Local</div>
+          <div class="countdown-badge" id="countdownBadge">Calculando prazo...</div>
+        </div>
       </div>
 
       <div class="loader-wrapper" aria-label="Progresso de conclusão do edital">
@@ -439,6 +498,23 @@
   </header>
 
   <main class="container" style="padding: 0 1.25rem;">
+    <!-- BARRA DE CONEXÃO SUPABASE -->
+    <section class="cloud-bar" id="cloudBar">
+      <div class="cloud-bar-info" id="cloudInfo">
+        <strong>Sincronização Supabase:</strong> Entre com seu e-mail e senha para manter PC e celular espelhados.
+      </div>
+      <form class="auth-form" id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Seu e-mail" required />
+        <input type="password" id="loginPass" placeholder="Sua senha" required />
+        <button type="submit" class="btn btn-primary">Conectar Nuvem</button>
+      </form>
+      <div class="actions-group" id="loggedActions" style="display:none;">
+        <button type="button" class="btn" id="btnPullCloud">Atualizar da Nuvem</button>
+        <button type="button" class="btn" id="btnPushCloud">Forçar Envio</button>
+        <button type="button" class="btn btn-danger" id="btnLogout">Sair</button>
+      </div>
+    </section>
+
     <div class="controls-bar">
       <div class="search-and-filters">
         <input type="search" id="searchInput" placeholder="Filtrar tópico, lei ou artigo (ex: 13.022, nuclear, algemas)..." />
@@ -448,9 +524,8 @@
       </div>
 
       <div class="actions-group">
-        <button class="btn btn-sync" id="btnSyncGitHub" title="Carregar o arquivo progresso.json do repositório GitHub">Puxar do GitHub</button>
-        <button class="btn" id="btnExport" title="Baixar progresso como progresso.json">Exportar Backup</button>
-        <button class="btn" id="btnImport" title="Carregar progresso de um arquivo JSON">Importar Backup</button>
+        <button class="btn" id="btnExport" title="Baixar backup local em JSON">Exportar JSON</button>
+        <button class="btn" id="btnImport" title="Carregar backup JSON">Importar JSON</button>
         <input type="file" id="importFile" accept=".json" style="display:none" />
         <button class="btn btn-danger" id="btnReset">Zerar Tudo</button>
       </div>
@@ -492,11 +567,17 @@
   </main>
 
   <script>
+    // =========================================================================
+    // COLE SUAS CREDENCIAIS DO SUPABASE AQUI:
+    const SUPABASE_URL = 'https://hgaiybliyqiqrelmhnim.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_INEinZGBgeN67k-rELzRgQ_X1KzSOR4';
+    // =========================================================================
+
     const STORAGE_KEY = 'gcm_angra_2026_checklist_v1';
     const EXAM_DATE = new Date('2027-01-24T13:00:00-03:00');
 
-    // Estado padrão atualizado em 11/12/2026
-    const DEFAULT_STATE = {
+    // Progresso inicial já concluído (26 tópicos: Teoria + Revisão)
+    const INITIAL_PROGRESS = {
       "d1_1_t0": [true, true, false],
       "d1_1_t1": [true, true, false],
       "d1_1_t2": [true, true, false],
@@ -707,40 +788,169 @@
       }
     ];
 
-    let state = {};
+    let state = loadLocalState();
     let currentFilter = 'all';
     let searchQuery = '';
+    let sb = null;
+    let currentUser = null;
+    let saveTimer = null;
+    let isSyncing = false;
 
-    function saveState() {
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw !== null) return JSON.parse(raw);
+      } catch {}
+      const seed = JSON.parse(JSON.stringify(INITIAL_PROGRESS));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+      return seed;
+    }
+
+    function saveLocalState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    async function fetchRepoProgress() {
-      const res = await fetch(`./progresso.json?v=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error('Arquivo progresso.json não encontrado');
-      return await res.json();
+    function setSyncStatus(type, text) {
+      const badge = document.getElementById('syncBadge');
+      badge.className = `sync-badge ${type}`;
+      badge.textContent = text;
     }
 
-    async function initState() {
-      const rawLocal = localStorage.getItem(STORAGE_KEY);
-      if (rawLocal !== null) {
-        try {
-          state = JSON.parse(rawLocal);
-          return;
-        } catch {}
+    // SUPABASE INIT & SYNC
+    function initSupabase() {
+      if (!SUPABASE_URL.startsWith('http') || !SUPABASE_KEY || SUPABASE_KEY.startsWith('COLE_')) {
+        setSyncStatus('err', 'Supabase não configurado no HTML');
+        document.getElementById('cloudInfo').innerHTML =
+          '<strong>Configuração pendente:</strong> Cole sua <code>SUPABASE_URL</code> e <code>SUPABASE_KEY</code> no código do <code>index.html</code>.';
+        document.getElementById('loginForm').style.display = 'none';
+        return;
       }
-      try {
-        const remote = await fetchRepoProgress();
-        if (remote && typeof remote === 'object') {
-          state = remote;
-          saveState();
-          return;
+
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+      sb.auth.onAuthStateChange(async (_event, session) => {
+        currentUser = session?.user || null;
+        updateAuthUI();
+        if (currentUser) {
+          await syncFromCloud(true);
         }
-      } catch {}
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      saveState();
+      });
     }
 
+    function updateAuthUI() {
+      const loginForm = document.getElementById('loginForm');
+      const loggedActions = document.getElementById('loggedActions');
+      const cloudInfo = document.getElementById('cloudInfo');
+
+      if (currentUser) {
+        loginForm.style.display = 'none';
+        loggedActions.style.display = 'flex';
+        cloudInfo.innerHTML = `<strong>Conectado:</strong> ${currentUser.email} • Salvamento automático ativo`;
+      } else {
+        loginForm.style.display = 'flex';
+        loggedActions.style.display = 'none';
+        cloudInfo.innerHTML = '<strong>Sincronização Supabase:</strong> Entre com seu e-mail e senha para manter PC e celular espelhados.';
+        setSyncStatus('', 'Modo Local');
+      }
+    }
+
+    async function syncFromCloud(pushIfEmpty = false) {
+      if (!sb || !currentUser || isSyncing) return;
+      isSyncing = true;
+      setSyncStatus('syncing', 'Sincronizando...');
+
+      try {
+        const { data, error } = await sb
+          .from('checklist_progress')
+          .select('data, updated_at')
+          .eq('user_id', currentUser.id)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (data && data.data && Object.keys(data.data).length > 0) {
+          state = data.data;
+          saveLocalState();
+          renderChecklist();
+          const timeStr = new Date(data.updated_at).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+          setSyncStatus('ok', `Nuvem OK (${timeStr})`);
+        } else if (pushIfEmpty) {
+          await pushToCloud();
+        } else {
+          setSyncStatus('ok', 'Nuvem conectada');
+        }
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('err', 'Erro ao ler nuvem');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function pushToCloud() {
+      if (!sb || !currentUser) return;
+      isSyncing = true;
+      setSyncStatus('syncing', 'Salvando na nuvem...');
+
+      try {
+        const { error } = await sb
+          .from('checklist_progress')
+          .upsert({
+            user_id: currentUser.id,
+            data: state,
+            updated_at: new Date().toISOString()
+          });
+
+        if (error) throw error;
+        const timeStr = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        setSyncStatus('ok', `Salvo na nuvem (${timeStr})`);
+      } catch (err) {
+        console.error(err);
+        setSyncStatus('err', 'Falha ao salvar');
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    function scheduleCloudSave() {
+      saveLocalState();
+      if (!sb || !currentUser) return;
+      setSyncStatus('syncing', 'Salvando...');
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        pushToCloud();
+      }, 450);
+    }
+
+    // Atualiza automaticamente quando você volta para a aba no celular ou PC
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && currentUser && !saveTimer) {
+        syncFromCloud(false);
+      }
+    });
+
+    // FORMULÁRIO DE LOGIN E BOTÕES CLOUD
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!sb) return;
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPass').value;
+      setSyncStatus('syncing', 'Entrando...');
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        setSyncStatus('err', 'Login inválido');
+        alert('Erro ao entrar: ' + error.message);
+      }
+    });
+
+    document.getElementById('btnPullCloud').addEventListener('click', () => syncFromCloud(false));
+    document.getElementById('btnPushCloud').addEventListener('click', () => pushToCloud());
+    document.getElementById('btnLogout').addEventListener('click', async () => {
+      if (sb) await sb.auth.signOut();
+    });
+
+    // HELPERS DO CHECKLIST
     function getTopicKey(discId, index) { return `${discId}_t${index}`; }
     function getTopicChecks(key) { return Array.isArray(state[key]) ? state[key] : [false, false, false]; }
     function formatTopicHTML(text) { return text.replace(/(\[.*?\])/g, '<span class="law-tag">$1</span>'); }
@@ -755,7 +965,7 @@
         return;
       }
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      badge.textContent = `Faltam ${days} dia${days === 1 ? '' : 's'} para a prova (24/01/2027)`;
+      badge.textContent = `Faltam ${days} dia${days === 1 ? '' : 's'} para a prova`;
     }
 
     function updateMetrics() {
@@ -913,7 +1123,7 @@
         const checks = getTopicChecks(key);
         checks[col] = e.target.checked;
         state[key] = checks;
-        saveState();
+        scheduleCloudSave();
 
         const row = e.target.closest('tr');
         if (row) row.classList.toggle('completed', checks[0] && checks[1] && checks[2]);
@@ -928,7 +1138,7 @@
       const checks = getTopicChecks(key);
       const nextVal = !(checks[0] && checks[1] && checks[2]);
       state[key] = [nextVal, nextVal, nextVal];
-      saveState();
+      scheduleCloudSave();
 
       const row = btn.closest('tr');
       if (row) {
@@ -952,24 +1162,12 @@
       });
     });
 
-    document.getElementById('btnSyncGitHub').addEventListener('click', async () => {
-      try {
-        const remote = await fetchRepoProgress();
-        state = remote;
-        saveState();
-        renderChecklist();
-        alert('Progresso sincronizado com o progresso.json do GitHub!');
-      } catch {
-        alert('Não foi possível ler progresso.json no repositório (verifique se o arquivo existe na raiz do projeto).');
-      }
-    });
-
     document.getElementById('btnExport').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'progresso.json';
+      a.download = `backup-gcm-angra-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -987,7 +1185,7 @@
           const parsed = JSON.parse(ev.target.result);
           if (typeof parsed === 'object' && parsed !== null) {
             state = parsed;
-            saveState();
+            scheduleCloudSave();
             renderChecklist();
           }
         } catch {
@@ -999,18 +1197,16 @@
     });
 
     document.getElementById('btnReset').addEventListener('click', () => {
-      if (confirm('Tem certeza que deseja zerar todas as marcações deste navegador?')) {
+      if (confirm('Tem certeza que deseja zerar todas as marcações?')) {
         state = {};
-        saveState();
+        scheduleCloudSave();
         renderChecklist();
       }
     });
 
-    (async () => {
-      updateCountdown();
-      await initState();
-      renderChecklist();
-    })();
+    updateCountdown();
+    renderChecklist();
+    initSupabase();
   </script>
 </body>
 </html>
