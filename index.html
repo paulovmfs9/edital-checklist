@@ -23,11 +23,7 @@
       --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
@@ -37,7 +33,6 @@
       padding-bottom: 4rem;
     }
 
-    /* TOPO FIXO COM MOSTRADOR DE CARREGAMENTO */
     .sticky-dashboard {
       position: sticky;
       top: 0;
@@ -49,10 +44,7 @@
       padding: 1rem 1.25rem;
     }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     .header-top {
       display: flex;
@@ -63,17 +55,8 @@
       margin-bottom: 0.85rem;
     }
 
-    .title-group h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      color: #fff;
-    }
-
-    .title-group p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
+    .title-group h1 { font-size: 1.15rem; font-weight: 700; color: #fff; }
+    .title-group p { font-size: 0.82rem; color: var(--text-muted); }
 
     .countdown-badge {
       background: var(--surface-2);
@@ -86,7 +69,6 @@
       white-space: nowrap;
     }
 
-    /* MOSTRADOR DE CARREGAMENTO PRINCIPAL */
     .loader-wrapper {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -103,29 +85,10 @@
       margin-bottom: 0.55rem;
     }
 
-    .stat-done {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--success);
-    }
-
-    .stat-done span {
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .stat-remaining {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--warning);
-    }
-
-    .stat-remaining span {
-      font-size: 0.82rem;
-      font-weight: 400;
-      color: var(--text-muted);
-    }
+    .stat-done { font-size: 1.05rem; font-weight: 700; color: var(--success); }
+    .stat-done span { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); }
+    .stat-remaining { font-size: 0.95rem; font-weight: 600; color: var(--warning); }
+    .stat-remaining span { font-size: 0.82rem; font-weight: 400; color: var(--text-muted); }
 
     .loading-track {
       position: relative;
@@ -153,12 +116,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        90deg,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.22) 50%,
-        rgba(255, 255, 255, 0) 100%
-      );
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0) 100%);
       animation: shimmer 2.2s infinite;
     }
 
@@ -199,11 +157,8 @@
       border: 1px solid rgba(255, 255, 255, 0.05);
     }
 
-    .metric-pill strong {
-      color: var(--text);
-    }
+    .metric-pill strong { color: var(--text); }
 
-    /* BARRA DE CONTROLES E FILTROS */
     .controls-bar {
       margin-top: 1.25rem;
       display: flex;
@@ -233,9 +188,7 @@
       outline: none;
     }
 
-    input[type="search"]:focus {
-      border-color: var(--accent);
-    }
+    input[type="search"]:focus { border-color: var(--accent); }
 
     .btn {
       background: var(--surface);
@@ -249,29 +202,13 @@
       transition: all 0.15s ease;
     }
 
-    .btn:hover {
-      background: var(--surface-2);
-      border-color: var(--accent);
-    }
+    .btn:hover { background: var(--surface-2); border-color: var(--accent); }
+    .btn.active { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    .btn-sync { border-color: #0ea5e9; color: #7dd3fc; }
+    .btn-danger:hover { border-color: var(--danger); color: #fca5a5; }
 
-    .btn.active {
-      background: var(--accent-dark);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .actions-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
-    .btn-danger:hover {
-      border-color: var(--danger);
-      color: #fca5a5;
-    }
-
-    .actions-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    /* RESUMO ESTRATÉGICO COLAPSÁVEL */
     details.strategy-card {
       margin-top: 1.25rem;
       background: var(--surface);
@@ -291,15 +228,8 @@
       align-items: center;
     }
 
-    details.strategy-card summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .strategy-content {
-      margin-top: 0.85rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
+    details.strategy-card summary::-webkit-details-marker { display: none; }
+    .strategy-content { margin-top: 0.85rem; font-size: 0.85rem; color: var(--text-muted); }
 
     .strategy-table {
       width: 100%;
@@ -308,22 +238,15 @@
       font-size: 0.82rem;
     }
 
-    .strategy-table th,
-    .strategy-table td {
+    .strategy-table th, .strategy-table td {
       padding: 0.5rem 0.65rem;
       border: 1px solid var(--border);
       text-align: left;
     }
 
-    .strategy-table th {
-      background: var(--surface-2);
-      color: var(--text);
-    }
+    .strategy-table th { background: var(--surface-2); color: var(--text); }
 
-    /* BLOCOS E DISCIPLINAS */
-    .block-section {
-      margin-top: 1.75rem;
-    }
+    .block-section { margin-top: 1.75rem; }
 
     .block-header {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
@@ -339,17 +262,8 @@
       gap: 0.5rem;
     }
 
-    .block-header h2 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .block-header p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-top: 0.15rem;
-    }
+    .block-header h2 { font-size: 1rem; font-weight: 700; color: #fff; }
+    .block-header p { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.15rem; }
 
     .block-badge {
       font-size: 0.8rem;
@@ -380,11 +294,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .discipline-header h3 {
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #fff;
-    }
+    .discipline-header h3 { font-size: 0.94rem; font-weight: 700; color: #fff; }
 
     .disc-progress-box {
       display: flex;
@@ -404,18 +314,9 @@
       border: 1px solid var(--border);
     }
 
-    .mini-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--success);
-      transition: width 0.25s ease;
-    }
+    .mini-fill { height: 100%; width: 0%; background: var(--success); transition: width 0.25s ease; }
 
-    /* TABELA DE TÓPICOS */
-    .topics-table {
-      width: 100%;
-      border-collapse: collapse;
-    }
+    .topics-table { width: 100%; border-collapse: collapse; }
 
     .topics-table th {
       font-size: 0.76rem;
@@ -427,55 +328,19 @@
       background: rgba(15, 23, 42, 0.5);
     }
 
-    .topics-table th:first-child {
-      text-align: left;
-    }
+    .topics-table th:first-child { text-align: left; }
+    .topics-table th.col-check, .topics-table td.col-check { width: 64px; text-align: center; }
+    .topics-table th.col-all, .topics-table td.col-all { width: 46px; text-align: center; }
 
-    .topics-table th.col-check,
-    .topics-table td.col-check {
-      width: 64px;
-      text-align: center;
-    }
+    .topic-row { border-bottom: 1px solid rgba(46, 59, 82, 0.55); transition: background 0.15s ease; }
+    .topic-row:last-child { border-bottom: none; }
+    .topic-row:hover { background: var(--surface-hover); }
+    .topic-row.completed { background: var(--success-bg); }
+    .topic-row.completed .topic-text { color: #a7f3d0; }
 
-    .topics-table th.col-all,
-    .topics-table td.col-all {
-      width: 46px;
-      text-align: center;
-    }
+    .topic-text { padding: 0.7rem 0.9rem; font-size: 0.88rem; color: var(--text); }
+    .topic-text .law-tag { color: var(--accent); font-weight: 500; }
 
-    .topic-row {
-      border-bottom: 1px solid rgba(46, 59, 82, 0.55);
-      transition: background 0.15s ease;
-    }
-
-    .topic-row:last-child {
-      border-bottom: none;
-    }
-
-    .topic-row:hover {
-      background: var(--surface-hover);
-    }
-
-    .topic-row.completed {
-      background: var(--success-bg);
-    }
-
-    .topic-row.completed .topic-text {
-      color: #a7f3d0;
-    }
-
-    .topic-text {
-      padding: 0.7rem 0.9rem;
-      font-size: 0.88rem;
-      color: var(--text);
-    }
-
-    .topic-text .law-tag {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
-    /* CHECKBOX CUSTOMIZADO */
     input[type="checkbox"] {
       appearance: none;
       -webkit-appearance: none;
@@ -491,15 +356,8 @@
       vertical-align: middle;
     }
 
-    input[type="checkbox"]:hover {
-      border-color: var(--accent);
-    }
-
-    input[type="checkbox"]:checked {
-      background: var(--success);
-      border-color: var(--success);
-    }
-
+    input[type="checkbox"]:hover { border-color: var(--accent); }
+    input[type="checkbox"]:checked { background: var(--success); border-color: var(--success); }
     input[type="checkbox"]:checked::before {
       content: "✓";
       color: #052e16;
@@ -523,11 +381,7 @@
       transition: all 0.15s ease;
     }
 
-    .row-complete-btn:hover {
-      border-color: var(--success);
-      color: var(--success);
-    }
-
+    .row-complete-btn:hover { border-color: var(--success); color: var(--success); }
     .topic-row.completed .row-complete-btn {
       background: var(--success);
       border-color: var(--success);
@@ -546,29 +400,13 @@
     }
 
     @media (max-width: 680px) {
-      .topics-table th.col-check,
-      .topics-table td.col-check {
-        width: 48px;
-        padding: 0.5rem 0.2rem;
-      }
-      .topic-text {
-        font-size: 0.83rem;
-        padding: 0.6rem 0.65rem;
-      }
-    }
-
-    @media print {
-      .sticky-dashboard { position: static; box-shadow: none; }
-      .controls-bar, .row-complete-btn { display: none; }
-      body { background: #fff; color: #000; }
-      .discipline-card, .block-header, .loader-wrapper { border-color: #ccc; background: #fff; color: #000; }
-      .topic-text { color: #000; }
+      .topics-table th.col-check, .topics-table td.col-check { width: 48px; padding: 0.5rem 0.2rem; }
+      .topic-text { font-size: 0.83rem; padding: 0.6rem 0.65rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- PAINEL FIXO DE PROGRESSO / CARREGAMENTO -->
   <header class="sticky-dashboard">
     <div class="container">
       <div class="header-top">
@@ -581,17 +419,13 @@
 
       <div class="loader-wrapper" aria-label="Progresso de conclusão do edital">
         <div class="loader-stats">
-          <div class="stat-done" id="statDone">
-            Concluído: 0,0% <span>(0 de 276 marcações)</span>
-          </div>
-          <div class="stat-remaining" id="statRemaining">
-            Faltam: 100,0% <span>(276 marcações restantes)</span>
-          </div>
+          <div class="stat-done" id="statDone">Concluído: 0,0% <span>(0 de 276 etapas)</span></div>
+          <div class="stat-remaining" id="statRemaining">Faltam: 100,0% <span>(276 etapas restantes)</span></div>
         </div>
 
         <div class="loading-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarRole">
           <div class="loading-fill" id="loadingFill"></div>
-          <div class="loading-center-label" id="loadingCenterLabel">0,0% CONCLUÍDO • 100,0% RESTANTE</div>
+          <div class="loading-center-label" id="loadingCenterLabel">0,0% CONCLUÍDO • 100,0% FALTANDO</div>
         </div>
 
         <div class="sub-metrics">
@@ -605,7 +439,6 @@
   </header>
 
   <main class="container" style="padding: 0 1.25rem;">
-    <!-- BARRA DE PESQUISA, FILTROS E BACKUP -->
     <div class="controls-bar">
       <div class="search-and-filters">
         <input type="search" id="searchInput" placeholder="Filtrar tópico, lei ou artigo (ex: 13.022, nuclear, algemas)..." />
@@ -615,14 +448,14 @@
       </div>
 
       <div class="actions-group">
-        <button class="btn" id="btnExport" title="Baixar progresso em JSON">Exportar Backup</button>
+        <button class="btn btn-sync" id="btnSyncGitHub" title="Carregar o arquivo progresso.json do repositório GitHub">Puxar do GitHub</button>
+        <button class="btn" id="btnExport" title="Baixar progresso como progresso.json">Exportar Backup</button>
         <button class="btn" id="btnImport" title="Carregar progresso de um arquivo JSON">Importar Backup</button>
         <input type="file" id="importFile" accept=".json" style="display:none" />
         <button class="btn btn-danger" id="btnReset">Zerar Tudo</button>
       </div>
     </div>
 
-    <!-- RESUMO ESTRATÉGICO DO EDITAL -->
     <details class="strategy-card">
       <summary>
         <span>📊 Regras de Aprovação, Corte e Ordem de Prioridade Estratégica (Clique para expandir)</span>
@@ -643,67 +476,55 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>1º Maior Peso</td>
-              <td>Conhecimentos Específicos (Dir. Humanos, Penal/Proc. Penal e Leg. Extravagante)</td>
-              <td>20</td>
-              <td>2,0</td>
-              <td>40,0 pts</td>
-            </tr>
-            <tr>
-              <td>2º Mais Questões</td>
-              <td>Noções de Direito Administrativo e Constitucional</td>
-              <td>20</td>
-              <td>1,0</td>
-              <td>20,0 pts</td>
-            </tr>
-            <tr>
-              <td>2º Mais Questões</td>
-              <td>Língua Portuguesa</td>
-              <td>10</td>
-              <td>1,0</td>
-              <td>10,0 pts</td>
-            </tr>
-            <tr>
-              <td>3º Menor Peso/Qtd.</td>
-              <td>Raciocínio Lógico-Matemático</td>
-              <td>05</td>
-              <td>1,0</td>
-              <td>5,0 pts</td>
-            </tr>
-            <tr>
-              <td>3º Menor Peso/Qtd.</td>
-              <td>Noções de Informática</td>
-              <td>05</td>
-              <td>1,0</td>
-              <td>5,0 pts</td>
-            </tr>
-            <tr>
-              <td><strong>Subtotal</strong></td>
-              <td><strong>Total da Prova Objetiva</strong></td>
-              <td><strong>60</strong></td>
-              <td>—</td>
-              <td><strong>80,0 pts</strong></td>
-            </tr>
-            <tr>
-              <td>4º Discursiva</td>
-              <td>Prova Escrita de Redação (Dissertativo-argumentativo, 20 a 30 linhas)</td>
-              <td>01</td>
-              <td>—</td>
-              <td>30,0 pts</td>
-            </tr>
+            <tr><td>1º Maior Peso</td><td>Conhecimentos Específicos (Dir. Humanos, Penal/Proc. Penal e Leg. Extravagante)</td><td>20</td><td>2,0</td><td>40,0 pts</td></tr>
+            <tr><td>2º Mais Questões</td><td>Noções de Direito Administrativo e Constitucional</td><td>20</td><td>1,0</td><td>20,0 pts</td></tr>
+            <tr><td>2º Mais Questões</td><td>Língua Portuguesa</td><td>10</td><td>1,0</td><td>10,0 pts</td></tr>
+            <tr><td>3º Menor Peso/Qtd.</td><td>Raciocínio Lógico-Matemático</td><td>05</td><td>1,0</td><td>5,0 pts</td></tr>
+            <tr><td>3º Menor Peso/Qtd.</td><td>Noções de Informática</td><td>05</td><td>1,0</td><td>5,0 pts</td></tr>
+            <tr><td><strong>Subtotal</strong></td><td><strong>Total da Prova Objetiva</strong></td><td><strong>60</strong></td><td>—</td><td><strong>80,0 pts</strong></td></tr>
+            <tr><td>4º Discursiva</td><td>Prova Escrita de Redação (Dissertativo-argumentativo, 20 a 30 linhas)</td><td>01</td><td>—</td><td>30,0 pts</td></tr>
           </tbody>
         </table>
       </div>
     </details>
 
-    <!-- CONTAINER DINÂMICO DO CHECKLIST -->
     <div id="checklistRoot"></div>
   </main>
 
   <script>
     const STORAGE_KEY = 'gcm_angra_2026_checklist_v1';
     const EXAM_DATE = new Date('2027-01-24T13:00:00-03:00');
+
+    // Estado padrão atualizado em 11/12/2026
+    const DEFAULT_STATE = {
+      "d1_1_t0": [true, true, false],
+      "d1_1_t1": [true, true, false],
+      "d1_1_t2": [true, true, false],
+      "d1_2_t0": [true, true, false],
+      "d1_2_t1": [true, true, false],
+      "d1_2_t2": [true, true, false],
+      "d1_2_t3": [true, true, false],
+      "d1_2_t4": [true, true, false],
+      "d1_2_t5": [true, true, false],
+      "d1_2_t6": [true, true, false],
+      "d1_3_t0": [true, true, false],
+      "d1_3_t1": [false, false, false],
+      "d1_3_t2": [true, true, false],
+      "d1_3_t3": [true, true, false],
+      "d1_3_t4": [true, true, false],
+      "d1_3_t8": [true, true, false],
+      "d2_1_t0": [true, true, false],
+      "d2_1_t1": [true, true, false],
+      "d2_1_t2": [true, true, false],
+      "d2_2_t0": [true, true, false],
+      "d2_2_t1": [true, true, false],
+      "d2_2_t2": [true, true, false],
+      "d2_3_t0": [true, true, false],
+      "d2_3_t1": [true, true, false],
+      "d2_3_t3": [true, true, false],
+      "d3_1_t0": [true, true, false],
+      "d3_1_t1": [true, true, false]
+    };
 
     const EDITAL_DATA = [
       {
@@ -886,38 +707,44 @@
       }
     ];
 
-    let state = loadState();
+    let state = {};
     let currentFilter = 'all';
     let searchQuery = '';
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? JSON.parse(raw) : {};
-      } catch {
-        return {};
-      }
-    }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function getTopicKey(discId, index) {
-      return `${discId}_t${index}`;
+    async function fetchRepoProgress() {
+      const res = await fetch(`./progresso.json?v=${Date.now()}`, { cache: 'no-store' });
+      if (!res.ok) throw new Error('Arquivo progresso.json não encontrado');
+      return await res.json();
     }
 
-    function getTopicChecks(key) {
-      return Array.isArray(state[key]) ? state[key] : [false, false, false];
+    async function initState() {
+      const rawLocal = localStorage.getItem(STORAGE_KEY);
+      if (rawLocal !== null) {
+        try {
+          state = JSON.parse(rawLocal);
+          return;
+        } catch {}
+      }
+      try {
+        const remote = await fetchRepoProgress();
+        if (remote && typeof remote === 'object') {
+          state = remote;
+          saveState();
+          return;
+        }
+      } catch {}
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
     }
 
-    function formatTopicHTML(text) {
-      return text.replace(/(\[.*?\])/g, '<span class="law-tag">$1</span>');
-    }
-
-    function formatPct(num) {
-      return num.toFixed(1).replace('.', ',') + '%';
-    }
+    function getTopicKey(discId, index) { return `${discId}_t${index}`; }
+    function getTopicChecks(key) { return Array.isArray(state[key]) ? state[key] : [false, false, false]; }
+    function formatTopicHTML(text) { return text.replace(/(\[.*?\])/g, '<span class="law-tag">$1</span>'); }
+    function formatPct(num) { return num.toFixed(1).replace('.', ',') + '%'; }
 
     function updateCountdown() {
       const now = new Date();
@@ -932,19 +759,15 @@
     }
 
     function updateMetrics() {
-      let totalChecks = 0;
-      let doneChecks = 0;
+      let totalChecks = 0, doneChecks = 0;
       let teoDone = 0, revDone = 0, qstDone = 0;
-      let totalTopics = 0;
-      let completedTopics = 0;
+      let totalTopics = 0, completedTopics = 0;
 
       EDITAL_DATA.forEach(block => {
-        let blockTotal = 0;
-        let blockDone = 0;
+        let blockTotal = 0, blockDone = 0;
 
         block.disciplines.forEach(disc => {
-          let discTotal = 0;
-          let discDone = 0;
+          let discTotal = 0, discDone = 0;
 
           disc.topics.forEach((_, idx) => {
             const key = getTopicKey(disc.id, idx);
@@ -982,9 +805,7 @@
       document.getElementById('statRemaining').innerHTML =
         `Faltam: ${formatPct(pctLeft)} <span>(${remainingChecks} etapas restantes)</span>`;
 
-      const fillEl = document.getElementById('loadingFill');
-      fillEl.style.width = `${pctDone}%`;
-
+      document.getElementById('loadingFill').style.width = `${pctDone}%`;
       document.getElementById('progressBarRole').setAttribute('aria-valuenow', pctDone);
       document.getElementById('loadingCenterLabel').textContent =
         `${formatPct(pctDone)} CONCLUÍDO  •  ${formatPct(pctLeft)} FALTANDO`;
@@ -1003,7 +824,6 @@
       EDITAL_DATA.forEach(block => {
         const blockEl = document.createElement('section');
         blockEl.className = 'block-section';
-
         let blockHasVisible = false;
         const disciplinesContainer = document.createElement('div');
 
@@ -1013,7 +833,6 @@
             .filter(item => {
               const checks = getTopicChecks(item.key);
               const isFullDone = checks[0] && checks[1] && checks[2];
-
               if (currentFilter === 'completed' && !isFullDone) return false;
               if (currentFilter === 'pending' && isFullDone) return false;
               if (searchQuery && !item.text.toLowerCase().includes(searchQuery)) return false;
@@ -1031,9 +850,7 @@
               <h3>${disc.title}</h3>
               <div class="disc-progress-box">
                 <span id="disc-pct-${disc.id}">0,0%</span>
-                <div class="mini-track">
-                  <div class="mini-fill" id="disc-fill-${disc.id}"></div>
-                </div>
+                <div class="mini-track"><div class="mini-fill" id="disc-fill-${disc.id}"></div></div>
               </div>
             </div>
             <table class="topics-table">
@@ -1055,7 +872,6 @@
           filteredTopics.forEach(item => {
             const checks = getTopicChecks(item.key);
             const isFullDone = checks[0] && checks[1] && checks[2];
-
             const tr = document.createElement('tr');
             tr.className = `topic-row${isFullDone ? ' completed' : ''}`;
             tr.innerHTML = `
@@ -1075,10 +891,7 @@
 
         blockEl.innerHTML = `
           <div class="block-header">
-            <div>
-              <h2>${block.title}</h2>
-              <p>${block.subtitle}</p>
-            </div>
+            <div><h2>${block.title}</h2><p>${block.subtitle}</p></div>
             <div class="block-badge" id="block-pct-${block.id}">Bloco: 0,0% concluído</div>
           </div>
         `;
@@ -1093,7 +906,6 @@
       updateMetrics();
     }
 
-    // EVENTOS DE MARCAÇÃO
     document.getElementById('checklistRoot').addEventListener('change', e => {
       if (e.target.matches('input[type="checkbox"]')) {
         const key = e.target.dataset.key;
@@ -1104,9 +916,7 @@
         saveState();
 
         const row = e.target.closest('tr');
-        if (row) {
-          row.classList.toggle('completed', checks[0] && checks[1] && checks[2]);
-        }
+        if (row) row.classList.toggle('completed', checks[0] && checks[1] && checks[2]);
         updateMetrics();
       }
     });
@@ -1116,8 +926,7 @@
       if (!btn) return;
       const key = btn.dataset.toggleKey;
       const checks = getTopicChecks(key);
-      const allChecked = checks[0] && checks[1] && checks[2];
-      const nextVal = !allChecked;
+      const nextVal = !(checks[0] && checks[1] && checks[2]);
       state[key] = [nextVal, nextVal, nextVal];
       saveState();
 
@@ -1129,7 +938,6 @@
       updateMetrics();
     });
 
-    // FILTROS E BUSCA
     document.getElementById('searchInput').addEventListener('input', e => {
       searchQuery = e.target.value.trim().toLowerCase();
       renderChecklist();
@@ -1144,13 +952,24 @@
       });
     });
 
-    // BACKUP JSON E RESET
+    document.getElementById('btnSyncGitHub').addEventListener('click', async () => {
+      try {
+        const remote = await fetchRepoProgress();
+        state = remote;
+        saveState();
+        renderChecklist();
+        alert('Progresso sincronizado com o progresso.json do GitHub!');
+      } catch {
+        alert('Não foi possível ler progresso.json no repositório (verifique se o arquivo existe na raiz do projeto).');
+      }
+    });
+
     document.getElementById('btnExport').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `backup-gcm-angra-2026-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = 'progresso.json';
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -1180,15 +999,18 @@
     });
 
     document.getElementById('btnReset').addEventListener('click', () => {
-      if (confirm('Tem certeza que deseja zerar todas as marcações do edital?')) {
+      if (confirm('Tem certeza que deseja zerar todas as marcações deste navegador?')) {
         state = {};
         saveState();
         renderChecklist();
       }
     });
 
-    updateCountdown();
-    renderChecklist();
+    (async () => {
+      updateCountdown();
+      await initState();
+      renderChecklist();
+    })();
   </script>
 </body>
 </html>
